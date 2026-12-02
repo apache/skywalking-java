@@ -69,6 +69,15 @@ public class ChatModelCallInterceptor implements InstanceMethodsAroundIntercepto
         if (chatOptions.getTopP() != null) {
             Tags.GEN_AI_TOP_P.set(span, String.valueOf(chatOptions.getTopP()));
         }
+        if (chatOptions.getMaxTokens() != null) {
+            Tags.GEN_AI_REQUEST_MAX_TOKENS.set(span, String.valueOf(chatOptions.getMaxTokens()));
+        }
+        if (chatOptions.getFrequencyPenalty() != null) {
+            Tags.GEN_AI_REQUEST_FREQUENCY_PENALTY.set(span, String.valueOf(chatOptions.getFrequencyPenalty()));
+        }
+        if (chatOptions.getPresencePenalty() != null) {
+            Tags.GEN_AI_REQUEST_PRESENCE_PENALTY.set(span, String.valueOf(chatOptions.getPresencePenalty()));
+        }
     }
 
     @Override

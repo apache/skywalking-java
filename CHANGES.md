@@ -5,6 +5,12 @@ Release Notes.
 9.9.0
 ------------------
 
+* Record `gen_ai.request.max_tokens`, `gen_ai.request.frequency_penalty` and `gen_ai.request.presence_penalty` on the
+  spans of the `spring-ai-1.x` plugin. The `ChatOptions` of a request carries all three, and the OpenTelemetry GenAI
+  semantic conventions list them as recommended span attributes, but the plugin recorded only the model name and the
+  sampling settings. `gen_ai.request.stop_sequences` is left out because the conventions type it as a string array while
+  a span tag holds one string, so the format of the join needs a decision first.
+
 * Fix the gRPC server plugin leaking the trace context on an executor thread when `close` runs after
   `onCancel`. Both paths async-finish the same entry span, and the second `asyncFinish` threw before
   `stopSpan` (apache/skywalking#14268).

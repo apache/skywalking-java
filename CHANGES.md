@@ -5,6 +5,12 @@ Release Notes.
 9.9.0
 ------------------
 
+* Fix the `spring-ai-1.x` plugin recording the literal string `null` as the value of `gen_ai.request.top_k`,
+  `gen_ai.request.temperature`, `gen_ai.request.top_p` and `gen_ai.request.model` on the span of a streaming chat
+  request. `ChatOptions` returns `null` for a sampling setting the request does not carry, and `String.valueOf` turned
+  that into a value the collector keeps as a real tag. The span of the non-streaming request already skipped them, so
+  the two spans of one request carried different tags.
+
 * Record `gen_ai.request.max_tokens`, `gen_ai.request.frequency_penalty` and `gen_ai.request.presence_penalty` on the
   spans of the `spring-ai-1.x` plugin. The `ChatOptions` of a request carries all three, and the OpenTelemetry GenAI
   semantic conventions list them as recommended span attributes, but the plugin recorded only the model name and the

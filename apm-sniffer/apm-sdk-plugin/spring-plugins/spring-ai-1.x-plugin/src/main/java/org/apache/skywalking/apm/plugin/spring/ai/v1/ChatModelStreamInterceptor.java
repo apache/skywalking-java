@@ -75,6 +75,16 @@ public class ChatModelStreamInterceptor implements InstanceMethodsAroundIntercep
         Tags.GEN_AI_TEMPERATURE.set(span, String.valueOf(chatOptions.getTemperature()));
         Tags.GEN_AI_TOP_K.set(span, String.valueOf(chatOptions.getTopK()));
         Tags.GEN_AI_TOP_P.set(span, String.valueOf(chatOptions.getTopP()));
+
+        if (chatOptions.getMaxTokens() != null) {
+            Tags.GEN_AI_REQUEST_MAX_TOKENS.set(span, String.valueOf(chatOptions.getMaxTokens()));
+        }
+        if (chatOptions.getFrequencyPenalty() != null) {
+            Tags.GEN_AI_REQUEST_FREQUENCY_PENALTY.set(span, String.valueOf(chatOptions.getFrequencyPenalty()));
+        }
+        if (chatOptions.getPresencePenalty() != null) {
+            Tags.GEN_AI_REQUEST_PRESENCE_PENALTY.set(span, String.valueOf(chatOptions.getPresencePenalty()));
+        }
     }
 
     @Override

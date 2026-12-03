@@ -267,6 +267,21 @@ public final class Tags {
     public static final StringTag GEN_AI_RETRIEVAL_QUERY_TEXT = new StringTag(45, "gen_ai.retrieval.query.text");
 
     /**
+     * GEN_AI_REQUEST_MAX_TOKENS represents the maximum number of tokens the model generates for a request.
+     */
+    public static final StringTag GEN_AI_REQUEST_MAX_TOKENS = new StringTag(46, "gen_ai.request.max_tokens");
+
+    /**
+     * GEN_AI_REQUEST_FREQUENCY_PENALTY represents the frequency penalty setting for the GenAI request.
+     */
+    public static final StringTag GEN_AI_REQUEST_FREQUENCY_PENALTY = new StringTag(47, "gen_ai.request.frequency_penalty");
+
+    /**
+     * GEN_AI_REQUEST_PRESENCE_PENALTY represents the presence penalty setting for the GenAI request.
+     */
+    public static final StringTag GEN_AI_REQUEST_PRESENCE_PENALTY = new StringTag(48, "gen_ai.request.presence_penalty");
+
+    /**
      * Creates a {@code StringTag} with the given key and cache it, if it's created before, simply return it without
      * creating a new one.
      *

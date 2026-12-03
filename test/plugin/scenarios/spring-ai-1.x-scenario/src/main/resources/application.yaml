@@ -29,6 +29,8 @@ spring:
           model: gpt-4.1-2025-04-14
           temperature: 0.7
           max-tokens: 1000
+          frequency-penalty: 0.5
+          presence-penalty: 0.3
           top-p: 0.9
       embedding:
         options:

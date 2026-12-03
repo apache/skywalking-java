@@ -26,5 +26,7 @@
                            http://www.springframework.org/schema/mvc
                            http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
     <context:component-scan base-package="test.apache.skywalking.apm.testcase"/>
+    <!-- Not annotated with @Service, so that the optional spring-annotation plugin does not enhance it as well. -->
+    <bean class="test.apache.skywalking.apm.testcase.implinterface.TestCaseAnnotatedInterfaceImpl"/>
     <mvc:annotation-driven/>
 </beans>

@@ -20,12 +20,15 @@ package org.apache.skywalking.apm.plugin.spring.mvc.v4.define;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import net.bytebuddy.description.type.TypeDescription;
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.InstanceMethodsInterceptPoint;
+import org.apache.skywalking.apm.agent.core.plugin.match.IndirectMatch;
 import org.apache.skywalking.apm.agent.test.tools.TracingSegmentRunner;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.springframework.web.bind.annotation.RestController;
 
 @RunWith(TracingSegmentRunner.class)
 public class RestControllerInstrumentationTest {
@@ -55,5 +58,20 @@ public class RestControllerInstrumentationTest {
         Assert.assertNotNull(methodPoints[0].getMethodsMatcher());
         Assert.assertNotNull(methodPoints[1].getMethodsMatcher());
 
+    }
+
+    @Test
+    public void testEnhanceClassWithAnnotatedInterface() {
+        IndirectMatch match = (IndirectMatch) restControllerInstrumentation.enhanceClass();
+        TypeDescription typeDescription = TypeDescription.ForLoadedType.of(RestApiImpl.class);
+        Assert.assertTrue(match.isMatch(typeDescription));
+        Assert.assertTrue(match.buildJunction().matches(typeDescription));
+    }
+
+    @RestController
+    interface RestApi {
+    }
+
+    static class RestApiImpl implements RestApi {
     }
 }

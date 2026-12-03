@@ -299,6 +299,7 @@ Available ClassMatch types (from `org.apache.skywalking.apm.agent.core.plugin.ma
 | `MultiClassNameMatch.byMultiClassMatch(String...)` | Multiple exact names | Good |
 | `HierarchyMatch.byHierarchyMatch(String...)` | Implements interface / extends class | Expensive - avoid unless necessary |
 | `ClassAnnotationMatch.byClassAnnotationMatch(String...)` | Has annotation(s) | Moderate |
+| `InterfaceAnnotationMatch.byInterfaceAnnotationMatch(String...)` | Directly implements an interface with annotation(s) | Moderate |
 | `MethodAnnotationMatch.byMethodAnnotationMatch(String...)` | Has method with annotation | Moderate |
 | `PrefixMatch.nameStartsWith(String...)` | Class name prefix | Moderate |
 | `RegexMatch.byRegexMatch(String...)` | Regex on class name | Expensive |

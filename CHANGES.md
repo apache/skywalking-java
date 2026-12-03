@@ -74,6 +74,10 @@ Release Notes.
   `4.2.4.RELEASE` to `5.2.21.RELEASE`, and guava in the thrift plugin test scenario from `29.0-jre` to `33.7.2-jre`.
 * Bump undertow in the `spring-ldap-3.x-4.x-scenario` test scenario from `2.3.25.Final` to `2.3.27.Final` to clear
   security alerts.
+* Fix the `spring-mvc-annotation-4.x`, `5.x` and `6.x` plugins not tracing a Spring MVC (servlet) controller that gets
+  `@Controller` or `@RestController` from an interface it implements. Spring routes such a class, but the plugins only
+  read the annotations of the class itself. The new `InterfaceAnnotationMatch` matches a class by the annotations of
+  the interfaces it implements directly (apache/skywalking#13691).
 
 All issues and pull requests are [here](https://github.com/apache/skywalking/milestone/267?closed=1)
 

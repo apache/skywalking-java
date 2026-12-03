@@ -24,6 +24,8 @@ import org.apache.skywalking.apm.agent.core.plugin.interceptor.DeclaredInstanceM
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.InstanceMethodsInterceptPoint;
 import org.apache.skywalking.apm.agent.core.plugin.match.ClassAnnotationMatch;
 import org.apache.skywalking.apm.agent.core.plugin.match.ClassMatch;
+import org.apache.skywalking.apm.agent.core.plugin.match.InterfaceAnnotationMatch;
+import org.apache.skywalking.apm.agent.core.plugin.match.logical.LogicalMatchOperation;
 import org.apache.skywalking.apm.plugin.spring.mvc.commons.Constants;
 
 import static net.bytebuddy.matcher.ElementMatchers.any;
@@ -105,7 +107,10 @@ public abstract class AbstractControllerInstrumentation extends AbstractSpring6I
 
     @Override
     protected ClassMatch enhanceClass() {
-        return ClassAnnotationMatch.byClassAnnotationMatch(getEnhanceAnnotations());
+        return LogicalMatchOperation.or(
+            ClassAnnotationMatch.byClassAnnotationMatch(getEnhanceAnnotations()),
+            InterfaceAnnotationMatch.byInterfaceAnnotationMatch(getEnhanceAnnotations())
+        );
     }
 
     protected abstract String[] getEnhanceAnnotations();

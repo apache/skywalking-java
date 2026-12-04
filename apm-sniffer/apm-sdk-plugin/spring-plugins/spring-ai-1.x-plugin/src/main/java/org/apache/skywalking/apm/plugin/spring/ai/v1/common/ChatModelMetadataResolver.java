@@ -34,6 +34,9 @@ public class ChatModelMetadataResolver {
 
     private static final Map<String, ApiMetadata> MODEL_METADATA_MAP = new HashMap<>();
 
+    private static final ApiMetadata UNKNOWN_METADATA =
+            new ApiMetadata(AiProviderEnum.UNKNOWN.getValue(), ComponentsDefine.SPRING_AI_UNKNOWN);
+
     static {
         for (AiProviderEnum provider : AiProviderEnum.values()) {
             if (provider.getModelClassName() != null && provider.getValue() != null) {
@@ -84,10 +87,7 @@ public class ChatModelMetadataResolver {
     @NotNull
     public static ApiMetadata getMetadata(Object chatModelInstance) {
         ApiMetadata metadata = MODEL_METADATA_MAP.get(chatModelInstance.getClass().getName());
-        if (metadata == null) {
-            MODEL_METADATA_MAP.get(AiProviderEnum.UNKNOWN);
-        }
-        return metadata;
+        return metadata != null ? metadata : UNKNOWN_METADATA;
     }
 
     public static ApiMetadata getMetadata(String modelClassName) {

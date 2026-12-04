@@ -117,7 +117,6 @@ segmentItems:
               - { key: gen_ai.provider.name, value: openai }
               - { key: gen_ai.request.model, value: gpt-4.1-2025-04-14 }
               - { key: gen_ai.request.temperature, value: '0.7' }
-              - { key: gen_ai.request.top_k, value: null }
               - { key: gen_ai.request.top_p, value: '0.9' }
               - { key: gen_ai.request.max_tokens, value: '1000' }
               - { key: gen_ai.request.frequency_penalty, value: '0.5' }

@@ -52,6 +52,9 @@ Release Notes.
   `ChatModel` or a wrapper around a provider's. `ChatModelMetadataResolver` returned `null` for such a class instead of
   the `unknown` provider, so `call` and `stream` threw a `NullPointerException` before creating their exit span, and the
   `afterMethod` of `call` then stopped the span that was active before the call, such as the entry span of the request.
+* Stop the `spring-ai-1.x` plugin from intercepting the `ChatModel#call(String)` and `ChatModel#call(Message...)` default
+  methods, which cast their argument to `Prompt` and logged a `ClassCastException` as a plugin error on every call. Only
+  `call(Prompt)`, which both of them delegate to, is intercepted now, as `stream` already is, and the span is unchanged.
 
 All issues and pull requests are [here](https://github.com/apache/skywalking/milestone/267?closed=1)
 

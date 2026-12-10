@@ -70,6 +70,8 @@ Release Notes.
 * Stop the `spring-ai-1.x` plugin from intercepting the `ChatModel#call(String)` and `ChatModel#call(Message...)` default
   methods, which cast their argument to `Prompt` and logged a `ClassCastException` as a plugin error on every call. Only
   `call(Prompt)`, which both of them delegate to, is intercepted now, as `stream` already is, and the span is unchanged.
+* Bump test-only dependencies to clear security alerts: spring-context in the `motan-plugin` unit tests from
+  `4.2.4.RELEASE` to `5.2.21.RELEASE`, and guava in the thrift plugin test scenario from `29.0-jre` to `33.7.2-jre`.
 
 All issues and pull requests are [here](https://github.com/apache/skywalking/milestone/267?closed=1)
 

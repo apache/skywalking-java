@@ -32,7 +32,7 @@
 
     <properties>
         <motan.version>0.2.1</motan.version>
-        <spring-context.version>4.2.4.RELEASE</spring-context.version>
+        <spring-context.version>5.2.21.RELEASE</spring-context.version>
     </properties>
 
     <dependencies>

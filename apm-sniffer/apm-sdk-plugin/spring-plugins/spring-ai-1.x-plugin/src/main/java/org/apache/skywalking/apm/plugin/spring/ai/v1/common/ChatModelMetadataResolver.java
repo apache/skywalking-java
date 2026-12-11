@@ -34,18 +34,36 @@ public class ChatModelMetadataResolver {
 
     private static final Map<String, ApiMetadata> MODEL_METADATA_MAP = new HashMap<>();
 
+    private static final Map<String, ApiMetadata> PROVIDER_PACKAGE_MAP = new HashMap<>();
+
     private static final ApiMetadata UNKNOWN_METADATA =
             new ApiMetadata(AiProviderEnum.UNKNOWN.getValue(), ComponentsDefine.SPRING_AI_UNKNOWN);
 
     static {
         for (AiProviderEnum provider : AiProviderEnum.values()) {
             if (provider.getModelClassName() != null && provider.getValue() != null) {
-                MODEL_METADATA_MAP.put(
-                        provider.getModelClassName(),
-                        new ApiMetadata(provider.getValue(), matchComponent(provider))
-                );
+                ApiMetadata metadata = new ApiMetadata(provider.getValue(), matchComponent(provider));
+                MODEL_METADATA_MAP.put(provider.getModelClassName(), metadata);
+                String providerPackage = providerPackage(provider.getModelClassName());
+                if (providerPackage != null) {
+                    PROVIDER_PACKAGE_MAP.put(providerPackage, metadata);
+                }
             }
         }
+    }
+
+    /**
+     * An embedding model ships in the same package tree as the chat model of its provider, so a model class that is
+     * not listed by its own name is resolved from the first package segment below {@code org.springframework.ai}.
+     */
+    private static String providerPackage(String modelClassName) {
+        final String prefix = "org.springframework.ai.";
+        if (!modelClassName.startsWith(prefix)) {
+            return null;
+        }
+        String rest = modelClassName.substring(prefix.length());
+        int end = rest.indexOf('.');
+        return end <= 0 ? null : rest.substring(0, end);
     }
 
     private static OfficialComponent matchComponent(AiProviderEnum provider) {
@@ -85,8 +103,15 @@ public class ChatModelMetadataResolver {
     }
 
     @NotNull
-    public static ApiMetadata getMetadata(Object chatModelInstance) {
-        ApiMetadata metadata = MODEL_METADATA_MAP.get(chatModelInstance.getClass().getName());
+    public static ApiMetadata getMetadata(Object modelInstance) {
+        String modelClassName = modelInstance.getClass().getName();
+        ApiMetadata metadata = MODEL_METADATA_MAP.get(modelClassName);
+        if (metadata == null) {
+            String providerPackage = providerPackage(modelClassName);
+            if (providerPackage != null) {
+                metadata = PROVIDER_PACKAGE_MAP.get(providerPackage);
+            }
+        }
         return metadata != null ? metadata : UNKNOWN_METADATA;
     }
 

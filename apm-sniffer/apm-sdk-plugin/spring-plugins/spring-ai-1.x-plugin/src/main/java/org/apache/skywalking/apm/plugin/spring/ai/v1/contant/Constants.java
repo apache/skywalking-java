@@ -29,5 +29,7 @@ public class Constants {
 
     public static final String RETRIEVAL = "retrieval";
 
+    public static final String EMBEDDINGS = "embeddings";
+
     public static final String DEFAULT_COMPLETIONS_PATH = "/v1/chat/completions";
 }

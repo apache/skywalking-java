@@ -41,6 +41,10 @@ public class CaseController {
 
     @GetMapping("/healthCheck")
     public String healthCheck() {
+        // The vector store embeds its documents while it is being created, which costs several embedding calls.
+        // Creating it during the health check keeps those calls out of the trace of the case, which asserts a
+        // single embedding call on the query.
+        vectorStoreProvider.getObject();
         return "Success";
     }
 

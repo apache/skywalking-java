@@ -5,6 +5,15 @@ Release Notes.
 9.9.0
 ------------------
 
+* Trace the embedding call of the `spring-ai-1.x` plugin as its own span,
+  `Spring-ai/<provider>/embeddings`, carrying `gen_ai.operation.name` (`embeddings`), `gen_ai.provider.name`,
+  `gen_ai.request.model`, `gen_ai.response.model` and `gen_ai.usage.input_tokens`. The plugin traced the chat call,
+  the stream, the vector store retrieval and the tool call, while an `EmbeddingModel` call produced no span: the
+  interceptor on it only read the model name for the retrieval span, so the tokens and the time spent embedding were
+  attributed to the retrieval. The span is a local one, because the retrieval span it runs under is an exit span and
+  the agent folds an exit span created inside another exit span into the parent. `handleMethodException` now records
+  the error type, which it left empty.
+
 * Fix the `spring-ai-1.x` plugin recording the literal string `null` as the value of `gen_ai.request.top_k`,
   `gen_ai.request.temperature`, `gen_ai.request.top_p` and `gen_ai.request.model` on the span of a streaming chat
   request. `ChatOptions` returns `null` for a sampling setting the request does not carry, and `String.valueOf` turned

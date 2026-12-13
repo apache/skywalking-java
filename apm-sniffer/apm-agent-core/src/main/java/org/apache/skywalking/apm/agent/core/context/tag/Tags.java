@@ -282,6 +282,12 @@ public final class Tags {
     public static final StringTag GEN_AI_REQUEST_PRESENCE_PENALTY = new StringTag(48, "gen_ai.request.presence_penalty");
 
     /**
+     * GEN_AI_REQUEST_STOP_SEQUENCES represents the list of sequences that the model will use to stop generating
+     * further tokens.
+     */
+    public static final StringTag GEN_AI_REQUEST_STOP_SEQUENCES = new StringTag(49, "gen_ai.request.stop_sequences");
+
+    /**
      * Creates a {@code StringTag} with the given key and cache it, if it's created before, simply return it without
      * creating a new one.
      *

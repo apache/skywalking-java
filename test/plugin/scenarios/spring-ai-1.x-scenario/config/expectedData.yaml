@@ -94,6 +94,7 @@ segmentItems:
               - { key: gen_ai.request.max_tokens, value: '1000' }
               - { key: gen_ai.request.frequency_penalty, value: '0.5' }
               - { key: gen_ai.request.presence_penalty, value: '0.3' }
+              - { key: gen_ai.request.stop_sequences, value: '["STOP_A","STOP_B"]' }
               - { key: gen_ai.response.id, value: 'chatcmpl-CyJXJt7gxwDgz' }
               - { key: gen_ai.response.model, value: gpt-4.1-2025-04-14 }
               - { key: gen_ai.usage.input_tokens, value: '52' }
@@ -121,6 +122,7 @@ segmentItems:
               - { key: gen_ai.request.max_tokens, value: '1000' }
               - { key: gen_ai.request.frequency_penalty, value: '0.5' }
               - { key: gen_ai.request.presence_penalty, value: '0.3' }
+              - { key: gen_ai.request.stop_sequences, value: '["STOP_A","STOP_B"]' }
               - { key: gen_ai.response.time_to_first_chunk, value: not null }
               - { key: gen_ai.response.id, value: 'chatcmpl-fc1b64d3' }
               - { key: gen_ai.response.model, value: gpt-4.1-2025-04-14 }
@@ -202,6 +204,7 @@ segmentItems:
               - { key: gen_ai.request.max_tokens, value: '1000' }
               - { key: gen_ai.request.frequency_penalty, value: '0.5' }
               - { key: gen_ai.request.presence_penalty, value: '0.3' }
+              - { key: gen_ai.request.stop_sequences, value: '["STOP_A","STOP_B"]' }
               - { key: gen_ai.response.id, value: chatcmpl-DknJunZ3tgcSkKiv }
               - { key: gen_ai.response.model, value: gpt-4.1-2025-04-14 }
               - { key: gen_ai.usage.input_tokens, value: '72' }

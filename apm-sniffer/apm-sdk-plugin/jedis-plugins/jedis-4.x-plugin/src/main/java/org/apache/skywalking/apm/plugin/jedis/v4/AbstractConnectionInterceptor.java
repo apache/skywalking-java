@@ -32,6 +32,7 @@ import redis.clients.jedis.args.RawableFactory;
 
 import java.lang.reflect.Method;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Optional;
 
 public abstract class AbstractConnectionInterceptor implements InstanceMethodsAroundInterceptor {
@@ -51,7 +52,7 @@ public abstract class AbstractConnectionInterceptor implements InstanceMethodsAr
         }
         // Use lowercase to make config compatible with jedis-2.x-3.x plugin
         // Refer to `plugin.jedis.operation_mapping_read`, `plugin.jedis.operation_mapping_write` config item in agent.config
-        String cmd = protocolCommand == null ? UNKNOWN : protocolCommand.toLowerCase();
+        String cmd = protocolCommand == null ? UNKNOWN : protocolCommand.toLowerCase(Locale.ROOT);
         ConnectionInformation connectionData = (ConnectionInformation) objInst.getSkyWalkingDynamicField();
         // connectionData can be null when this Connection instance wasn't captured by the constructor
         // interceptor (e.g. a pooled/recycled connection created through a code path the constructor

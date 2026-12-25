@@ -20,6 +20,8 @@ package org.apache.skywalking.apm.plugin.grpc.v1;
 
 import io.grpc.MethodDescriptor;
 
+import java.util.Locale;
+
 /**
  * Operation Name utility
  */
@@ -38,7 +40,7 @@ public class OperationNameFormatUtil {
     private static String formatMethodName(String requestMethodName) {
         int splitIndex = requestMethodName.lastIndexOf("/");
         String methodName = requestMethodName.substring(splitIndex + 1);
-        methodName = methodName.substring(0, 1).toLowerCase() + methodName.substring(1);
+        methodName = methodName.substring(0, 1).toLowerCase(Locale.ROOT) + methodName.substring(1);
         return methodName;
     }
 }

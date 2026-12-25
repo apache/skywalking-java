@@ -72,6 +72,11 @@ Release Notes.
   `call(Prompt)`, which both of them delegate to, is intercepted now, as `stream` already is, and the span is unchanged.
 * Bump test-only dependencies to clear security alerts: spring-context in the `motan-plugin` unit tests from
   `4.2.4.RELEASE` to `5.2.21.RELEASE`, and guava in the thrift plugin test scenario from `29.0-jre` to `33.7.2-jre`.
+* Fix the agent stopping the application from starting when the default locale of the JVM is Turkish or Azerbaijani. The
+  agent lower-cased the names of its settings in the default locale, where `I` becomes a dotless `ı`, so it looked for
+  `agent.servıce_name`, found no service name, and the JVM aborted. In these locales, also fix the exception for an
+  Oracle TNS URL with a lower-case `service_name`, the missing `cache.op` of Redis commands such as `INCR`, and the
+  names of gRPC methods that start with `I`.
 
 All issues and pull requests are [here](https://github.com/apache/skywalking/milestone/267?closed=1)
 

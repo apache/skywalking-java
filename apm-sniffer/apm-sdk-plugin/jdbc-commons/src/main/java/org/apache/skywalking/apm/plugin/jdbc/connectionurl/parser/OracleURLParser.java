@@ -24,6 +24,7 @@ import org.apache.skywalking.apm.util.StringUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * {@link OracleURLParser} presents that how to parse oracle connection url.
@@ -46,7 +47,7 @@ public class OracleURLParser extends AbstractURLParser {
 
     public OracleURLParser(String url) {
         super(url);
-        upperUrl = url == null ? null : url.toUpperCase();
+        upperUrl = url == null ? null : url.toUpperCase(Locale.ROOT);
     }
 
     @Override

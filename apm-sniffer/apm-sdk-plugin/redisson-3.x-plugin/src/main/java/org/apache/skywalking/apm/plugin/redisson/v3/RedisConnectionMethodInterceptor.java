@@ -20,6 +20,7 @@ package org.apache.skywalking.apm.plugin.redisson.v3;
 
 import io.netty.channel.Channel;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
 import org.apache.skywalking.apm.agent.core.context.ContextManager;
@@ -91,7 +92,7 @@ public class RedisConnectionMethodInterceptor implements InstanceMethodsAroundIn
         Tags.CACHE_CMD.set(span, command);
 
         getKey(arguments).ifPresent(key -> Tags.CACHE_KEY.set(span, key));
-        parseOperation(command.toLowerCase()).ifPresent(op -> Tags.CACHE_OP.set(span, op));
+        parseOperation(command.toLowerCase(Locale.ROOT)).ifPresent(op -> Tags.CACHE_OP.set(span, op));
         SpanLayer.asCache(span);
     }
 

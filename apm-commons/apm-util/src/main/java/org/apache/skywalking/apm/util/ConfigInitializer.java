@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Properties;
@@ -50,7 +51,7 @@ public class ConfigInitializer {
                                       ConfigDesc parentDesc) throws IllegalArgumentException, IllegalAccessException {
         for (Field field : recentConfigType.getFields()) {
             if (Modifier.isPublic(field.getModifiers()) && Modifier.isStatic(field.getModifiers())) {
-                String configKey = (parentDesc + "." + field.getName()).toLowerCase();
+                String configKey = (parentDesc + "." + field.getName()).toLowerCase(Locale.ROOT);
                 Class<?> type = field.getType();
                 if (Map.class.isAssignableFrom(type)) {
                     /*
@@ -165,7 +166,7 @@ public class ConfigInitializer {
         } else if (type instanceof Class) {
             Class<?> clazz = (Class<?>) type;
             if (clazz.isEnum()) {
-                result = Enum.valueOf((Class<Enum>) type, value.toUpperCase());
+                result = Enum.valueOf((Class<Enum>) type, value.toUpperCase(Locale.ROOT));
             }
         }
         return result;

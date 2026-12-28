@@ -18,6 +18,7 @@
 
 package org.apache.skywalking.apm.plugin.jdbc.connectionurl.parser;
 
+import java.util.Locale;
 import org.junit.Test;
 import org.apache.skywalking.apm.plugin.jdbc.trace.ConnectionInfo;
 
@@ -119,6 +120,17 @@ public class URLParserTest {
         assertThat(connectionInfo.getDBType(), is("Oracle"));
         assertThat(connectionInfo.getDatabaseName(), is("orcl"));
         assertThat(connectionInfo.getDatabasePeer(), is("localhost:1521"));
+    }
+
+    @Test
+    public void testParseOracleLowerTNSNameInTurkishLocale() {
+        Locale defaultLocale = Locale.getDefault();
+        Locale.setDefault(new Locale("tr", "TR"));
+        try {
+            testParseOracleLowerTNSName();
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
     }
 
     @Test

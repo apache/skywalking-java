@@ -21,6 +21,7 @@ package org.apache.skywalking.apm.agent.core.conf;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import org.apache.skywalking.apm.agent.core.boot.AgentPackageNotFoundException;
@@ -67,6 +68,22 @@ public class SnifferConfigInitializerTest {
         assertThat(Config.Agent.SERVICE_NAME, is("testApp"));
         assertThat(Config.Collector.BACKEND_SERVICE, is("127.0.0.1:8090"));
         assertThat(Config.Logging.LEVEL, is(LogLevel.INFO));
+    }
+
+    @Test
+    public void testLoadConfigInTurkishLocale() {
+        Locale defaultLocale = Locale.getDefault();
+        Locale.setDefault(new Locale("tr", "TR"));
+        try {
+            Config.Agent.SERVICE_NAME = "";
+            SnifferConfigInitializer.initializeCoreConfig(
+                "agent.service_name=testApp,collector.backend_service=127.0.0.1:8090,logging.level=info");
+            assertThat(Config.Agent.SERVICE_NAME, is("testApp"));
+            assertThat(Config.Collector.BACKEND_SERVICE, is("127.0.0.1:8090"));
+            assertThat(Config.Logging.LEVEL, is(LogLevel.INFO));
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
     }
 
     @Test

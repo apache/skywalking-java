@@ -26,6 +26,7 @@ import org.springframework.ai.chat.model.Generation;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -110,7 +111,7 @@ public class OutputMessages {
 
             String finishReason = "";
             if (generation.getMetadata() != null && generation.getMetadata().getFinishReason() != null) {
-                finishReason = generation.getMetadata().getFinishReason().toLowerCase();
+                finishReason = generation.getMetadata().getFinishReason().toLowerCase(Locale.ROOT);
             }
 
             outputMessages.append(OutputMessage.create("assistant", messageParts, finishReason));

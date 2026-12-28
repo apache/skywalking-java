@@ -38,6 +38,7 @@ import org.apache.skywalking.apm.util.StringUtil;
 import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Optional;
 
 @SuppressWarnings("unchecked")
@@ -162,7 +163,7 @@ public class RedisChannelWriterInterceptor implements InstanceMethodsAroundInter
             Tags.CACHE_KEY.set(span, key);
         }
         Tags.CACHE_CMD.set(span, command);
-        parseOperation(command.toLowerCase()).ifPresent(op -> Tags.CACHE_OP.set(span, op));
+        parseOperation(command.toLowerCase(Locale.ROOT)).ifPresent(op -> Tags.CACHE_OP.set(span, op));
         SpanLayer.asCache(span);
         span.prepareForAsync();
         ContextManager.stopSpan();

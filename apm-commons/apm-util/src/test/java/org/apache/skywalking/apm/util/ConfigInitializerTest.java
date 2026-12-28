@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
@@ -99,6 +100,27 @@ public class ConfigInitializerTest {
         Assert.assertNull(TestPropertiesObject.Level1Object.STR_ATTR);
     }
 
+    @Test
+    public void testInitializeInTurkishLocale() throws IllegalAccessException {
+        Locale defaultLocale = Locale.getDefault();
+        // The lower case of I is a dotless i in Turkish, and the upper case of i has a dot.
+        Locale.setDefault(new Locale("tr", "TR"));
+        try {
+            Properties properties = new Properties();
+            properties.put("level1object.level2object.int_attr", "1000");
+            properties.put("level1object.list_str_attr", "a,b");
+            properties.put("level1object.level2object.enum_attr", "white");
+
+            ConfigInitializer.initialize(properties, TestPropertiesObject.class);
+
+            Assert.assertEquals(1000, TestPropertiesObject.Level1Object.Level2Object.INT_ATTR);
+            Assert.assertEquals(Arrays.asList("a", "b"), TestPropertiesObject.Level1Object.LIST_STR_ATTR);
+            Assert.assertEquals(TestColorEnum.WHITE, TestPropertiesObject.Level1Object.Level2Object.ENUM_ATTR);
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
+    }
+
     @Before
     public void clear() {
         TestPropertiesObject.Level1Object.STR_ATTR = null;
@@ -170,6 +192,6 @@ public class ConfigInitializerTest {
     }
 
     private enum TestColorEnum {
-        RED, BLACK;
+        RED, BLACK, WHITE;
     }
 }

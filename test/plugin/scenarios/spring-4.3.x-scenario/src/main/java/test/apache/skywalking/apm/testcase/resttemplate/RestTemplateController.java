@@ -73,6 +73,10 @@ public class RestTemplateController {
         response = new OkHttpClient().newCall(implRestMappingRequest).execute();
         LOGGER.info(response.toString());
 
+        Request annotatedInterfaceRequest = new Request.Builder().url(URL + "/interface/restmapping").build();
+        response = new OkHttpClient().newCall(annotatedInterfaceRequest).execute();
+        LOGGER.info(response.toString());
+
         return SUCCESS;
     }
 

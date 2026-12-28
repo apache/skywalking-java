@@ -34,7 +34,7 @@
         <test.framework>spring-ldap</test.framework>
         <test.framework.version>3.3.8</test.framework.version>
         <spring-boot.version>3.5.7</spring-boot.version>
-        <undertow.version>2.3.25.Final</undertow.version>
+        <undertow.version>2.3.27.Final</undertow.version>
     </properties>
 
     <name>spring-ldap-3.x-4.x-scenario</name>

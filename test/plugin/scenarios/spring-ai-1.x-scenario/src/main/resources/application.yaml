@@ -31,6 +31,7 @@ spring:
           max-tokens: 1000
           frequency-penalty: 0.5
           presence-penalty: 0.3
+          stop: [STOP_A, STOP_B]
           top-p: 0.9
       embedding:
         options:

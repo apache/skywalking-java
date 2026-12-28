@@ -25,6 +25,7 @@ import org.apache.skywalking.apm.agent.core.context.trace.SpanLayer;
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.enhance.EnhancedInstance;
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.enhance.InstanceMethodsAroundInterceptor;
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.enhance.MethodInterceptResult;
+import org.apache.skywalking.apm.agent.core.util.GsonUtil;
 import org.apache.skywalking.apm.plugin.spring.ai.v1.common.ChatModelMetadataResolver;
 import org.apache.skywalking.apm.plugin.spring.ai.v1.common.ErrorTypeResolver;
 import org.apache.skywalking.apm.plugin.spring.ai.v1.config.SpringAiPluginConfig;
@@ -39,6 +40,7 @@ import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 
 import java.lang.reflect.Method;
+import java.util.List;
 
 public class ChatModelCallInterceptor implements InstanceMethodsAroundInterceptor {
 
@@ -77,6 +79,10 @@ public class ChatModelCallInterceptor implements InstanceMethodsAroundIntercepto
         }
         if (chatOptions.getPresencePenalty() != null) {
             Tags.GEN_AI_REQUEST_PRESENCE_PENALTY.set(span, String.valueOf(chatOptions.getPresencePenalty()));
+        }
+        List<?> stopSequences = chatOptions.getStopSequences();
+        if (stopSequences != null && !stopSequences.isEmpty()) {
+            Tags.GEN_AI_REQUEST_STOP_SEQUENCES.set(span, GsonUtil.toJson(stopSequences));
         }
     }
 

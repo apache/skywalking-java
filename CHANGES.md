@@ -74,6 +74,8 @@ Release Notes.
   `4.2.4.RELEASE` to `5.2.21.RELEASE`, and guava in the thrift plugin test scenario from `29.0-jre` to `33.7.2-jre`.
 * Bump undertow in the `spring-ldap-3.x-4.x-scenario` test scenario from `2.3.25.Final` to `2.3.27.Final` to clear
   security alerts.
+* Correct the environment variables and defaults in the agent configuration table for Caffeine, Netty HTTP,
+  Memcached, Ehcache, Kafka and RocketMQ.
 
 All issues and pull requests are [here](https://github.com/apache/skywalking/milestone/267?closed=1)
 
